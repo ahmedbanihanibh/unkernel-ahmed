@@ -214,7 +214,8 @@ __attribute__((noreturn)) void _start(void) {
     while (used < LINE_MAX - 1) {
       char c;
       long n = syscall3(SYS_read, 0, (long)&c, 1);
-      if (n <= 0) {
+      if (n == 0) syscall1(SYS_exit, 0); /* EOF: return cleanly in test/non-interactive use. */
+      if (n < 0) {
         if (used) break;
         continue;
       }
